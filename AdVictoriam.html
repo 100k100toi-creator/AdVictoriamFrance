@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>AD VICTORIAM</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background-color: black;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Georgia', serif;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 4em;
+            /* Exemple de style grec : on peut utiliser un style serif majuscule */
+            font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+            letter-spacing: 0.1em;
+        }
+
+        button {
+            margin-top: 50px;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            background-color: #ffffff;
+            color: #000000;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #ffcc00;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <h1>ΑΔ ΒΙCΤΟRΙΑΜ</h1> <!-- AD VICTORIAM en lettres grecques approximatives -->
+    <button id="notifyBtn">Activer les notifications pour le drop</button>
+
+    <script>
+        const btn = document.getElementById('notifyBtn');
+
+        btn.addEventListener('click', () => {
+            // Vérifier si le navigateur supporte les notifications
+            if (!("Notification" in window)) {
+                alert("Votre navigateur ne supporte pas les notifications.");
+            } else {
+                // Demande la permission
+                Notification.requestPermission().then(permission => {
+                    if (permission === "granted") {
+                        new Notification("Notifications activées !", {
+                            body: "Vous recevrez désormais les notifications pour le drop.",
+                        });
+                    } else {
+                        alert("Notifications refusées.");
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
